@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Taymer</title>
+  <style>
+    #timer {
+      font-size: 50px;
+      font-family: monospace;
+      text-align: center;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="timer">00:00</div>
+
+  <script>
+    function timer(minutes) {
+      let sec = minutes * 60;
+      let timerEl = document.getElementById("timer");
+
+      let interval = setInterval(() => {
+        let m = String(Math.floor(sec / 60)).padStart(2, '0');
+        let s = String(sec % 60).padStart(2, '0');
+
+        timerEl.textContent = `${m}:${s}`;
+
+        if (sec === 0) {
+          clearInterval(interval);
+        } else {
+          sec--;
+        }
+      }, 1000);
+    }
+
+    timer(.4); 
+  </script>
+
+</body>
+</html>
